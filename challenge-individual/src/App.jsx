@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import CuentaAtras from './componets/cuentaAtras'
-import './App.css'
+import './styles/App.css'
 
 
 
@@ -25,7 +25,7 @@ function App() {
             if(contador > record){
               setrecord(contador)
             }
-            setContador(300) 
+            setContador(480) 
             clearInterval(intervalo);
   }
 
@@ -40,14 +40,26 @@ function App() {
     }, 1000);
     }
   
+  function cuentaAtras() {
+    var textos = ["preparados", "listos", "ya!"]
+    var intervalo = setInterval(() => {
+      if(textos.length > 0){
+        setText(textos[0])
+        textos.shift()
+      }
+      else{
+        clearInterval(intervalo)
+      }
+  }
+  , 1000);
+  }
   function manejarCambioJuego(){
-    
     if(!jugando){
+      cuentaAtras()
       setjugando(true)
       iniciarJuego()
     }
     else{
-      
       controladorClick()
     }
   }
@@ -55,7 +67,7 @@ function App() {
   return (
     <div>
       <h1>{record}</h1>
-      <button   onClick={() => manejarCambioJuego()}>{text}</button>
+        <button className='button'  onClick={() => manejarCambioJuego()}>{text}</button>
       <CuentaAtras tiempo={tiempo} />
     </div>
   )
