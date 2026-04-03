@@ -25,7 +25,7 @@ function App() {
             if(contador > record){
               setrecord(contador)
             }
-            setContador(480) 
+            setContador(300) 
             clearInterval(intervalo);
   }
 
@@ -41,21 +41,23 @@ function App() {
     }
   
   function cuentaAtras() {
-    var textos = ["preparados", "listos", "ya!"]
-    var intervalo = setInterval(() => {
-      if(textos.length > 0){
-        setText(textos[0])
-        textos.shift()
-      }
-      else{
-        clearInterval(intervalo)
-      }
+    return new Promise((terminar) => {
+      var textos = ["preparados", "listos", "ya!"]
+      var intervalo = setInterval(() => {
+        if(textos.length > 0){
+          setText(textos[0])
+          textos.shift()
+        }
+        else{
+          clearInterval(intervalo)
+          terminar()
+        }
+      }, 1000)
+    })
   }
-  , 1000);
-  }
-  function manejarCambioJuego(){
+  async function manejarCambioJuego(){
     if(!jugando){
-      cuentaAtras()
+      await cuentaAtras()
       setjugando(true)
       iniciarJuego()
     }
